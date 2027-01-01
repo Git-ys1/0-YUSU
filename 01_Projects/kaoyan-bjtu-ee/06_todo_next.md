@@ -1,5 +1,12 @@
 # Todo Next
 
+## 当前阶段（2027-01-01）
+
+- [x] 初试已结束，用户已确认。
+- [ ] 成绩发布后记录结果，再按北交官方复试通知更新计划。
+
+下方为初试前的历史待办和资料维护记录。
+
 ## Next Actions
 
 - [ ] Build a 27 考研 annual timeline once the user confirms daily/weekly supervision style.

@@ -15,7 +15,7 @@ YUSU 知识库的本地个人站与原生 Marginalia 工作台。运行时由一
 - Data/runtime: ignored `.marginalia-yusu/` SQLite, mirror library, journal and semantic index; ignored `07_PersonalSite/local/routine/` stores private uploaded Tomato ToDo exports and merged routine records.
 - Optional semantic compute: CarbonRAG BGE-M3 shim on `127.0.0.1:8011`.
 
-Current showcase visual version: `0.8-knowledge-refresh`. It is based on direct review of the extracted reference-video contact sheet, keeps the video method as visible navigation and section structure, groups competition evidence by achievement level, adds a local Tomato ToDo routine tracker for exam-prep logs, and reflects the 2026-09-20 knowledge-vault ingestion round.
+Current showcase visual version: `0.8-knowledge-refresh`. The 2027-01-01 content refresh updates the exam status and the award wall. See [award evidence and school recognition](notes/award-reconciliation-2027-01-01.md).
 
 There is no iframe, frontend proxy, `5173` Vite server, or separate `8000` Marginalia API in normal use. `vendor/marginalia` remains the upstream reference copy; the integrated runtime uses `07_PersonalSite/marginalia-backend` and `07_PersonalSite/marginalia-ui`.
 

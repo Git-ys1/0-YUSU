@@ -1,5 +1,11 @@
 # Cross-Project Patterns
 
+## 嵌入式整机排障：用实验区分原因
+
+同件异机时，必须先填成功侧、失败侧、固定失败主机后的对照三列。检查两边所有上游条件，不能让用户先猜中漏项才行动。优先比较已知可用条件，记录共同变化，区分“恢复办法”与“已证明的根因”。[控制变量表](../04_Runbooks/embedded-fault-isolation.md)。
+
+从正常对照与当前现场的差异出发，定位最后确认正常和下一个未证实的边界。先列两种解释，按不同预测选择观测；同一超时不靠重复调用来定位。参见 [整机排障与交接模板](../04_Runbooks/embedded-fault-isolation.md)。来源：CleanScout C-6.0.2 的跨主机验证、桥片队列实验和用户要求；不推广具体硬件结论。
+
 ## Template
 
 ```md
@@ -276,3 +282,27 @@ can let one physical sample contribute to multiple bins.
 - Source: `tools/analyze_phase_coverage.py`
 - Verified: 2026-07-31; a 10 Hz sweep plus exact `q<=256` resonances found `Fs/3`
   with only 3 of 256 hard bins, a point no decimal frequency grid can hit exactly.
+
+## Pattern: LaTeX 统一格式 + 数值宏化 + 一键编译闭环
+**Status**: active
+**Seen In**: cumcm2026-c
+
+### Use When
+
+需要产出长文档（论文/报告）且格式与数值需要反复迭代，多人或多 AI 协作修改。
+
+### Avoid When
+
+目标格式以 Word 为唯一交付物且无编译环境；或改动频率极低、一次性成稿。
+
+### Notes
+
+1. 格式交给模板类/导言区统一管理，按章拆 `\input` 文件，局部编辑不动格式。
+2. 所有数字宏化到自动生成的 `numbers.tex`，正文只引用宏；配合宏检查脚本防未定义。
+3. 一键编译脚本串起“代码同步 → 数值宏生成 → 宏检查 → 编译×N”，改完直接出 PDF。
+4. 页数与版式合规用 PDF 文本层实测各节落页，不靠日志推断。
+
+### Evidence
+
+- Project: `cumcm2026-c`，`MathModel\tools\build_paper.ps1`，142 页最终 PDF。
+- 26 国赛论文全程按此工作流迭代，获北京市一等奖。

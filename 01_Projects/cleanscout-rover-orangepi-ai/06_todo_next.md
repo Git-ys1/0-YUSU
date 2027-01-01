@@ -40,3 +40,10 @@
 9. Benchmark lower-latency options: frame queue, latest-frame-only capture thread, smaller model, C++/C API pipeline.
 10. If the board is reinstalled or Runtime is updated, rerun C API smoke and Python RKNNLite smoke before touching YOLO code.
 
+## 2026-09-20 新接手 Codex 首轮清单
+
+1. 阅读仓库 `docs/OrangePi_RK3588_机械臂视觉抓取交接书.md`，确认板端工作区是否为 `~/rk3588_ai`，保存全部命令输出和错误日志。
+2. 先完成无界面 YOLO 30 帧烟测，再做串口 `scan_serial.py` 与 `bus_servo_probe.py --read position --ids 0-5`；串口未通过时不得进入真实追踪。
+3. 恢复顺序保持 `arm_tracking_demo`（二维追踪）与 `arm_grasp_pipeline`（D435 动态闭环）分离；先 dry-run，随后 `observe`，最后才按 `pregrasp/approach/close/lift` 分段实机验证。
+4. 现场报告至少包含：板端 commit、Python/模型/相机/串口信息、每阶段命令、原始错误、串口回读、YOLO 帧数和是否发生真实运动。未完成这些证据前，不得宣称“抓取链恢复”。
+

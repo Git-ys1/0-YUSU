@@ -2,6 +2,10 @@
 
 ## Active Pitfalls
 
+### 嵌入式排障：上游成功不等于下游已收到
+
+进程当前空闲不代表开机时无人访问；枚举、写成功、队列排空、引脚波形、目标执行和有效反馈是不同证据。发现旁支异常要独立复验原症状，不能用另一个报错消失代替修复。按 [嵌入式整机排障](../04_Runbooks/embedded-fault-isolation.md) 选择下一个观测点。
+
 ### Pitfall: PowerShell profile noise is not target command failure
 **Status**: active
 **Seen In**: Windows local tooling, legacy Codex memory
@@ -490,3 +494,21 @@ the empty state, but never retain stale telemetry unintentionally.
 - Date: 2026-08-01
 - Source: V2.8 `AnalyzerBridge_PrepareReal()` rejected zero frequency/flag and retained the
   previous sine; `AnalyzerBridge_PublishNoSignal()` now emits a valid all-zero snapshot.
+
+## LaTeX 附录浮动体漂移进后续章节
+
+### Problem
+
+附录中 `[htbp]` 表格/图片因缺少正文压制，会整体漂移到后面小节甚至代码区中间，
+出现“标题下有表但表在几十页后”的排版事故。
+
+### Better Approach
+
+附录每个小节前加 `\clearpage` 强制清空浮动体；单个图表用 `[H]`（float 宏包）原位钉死。
+编译后务必用 PDF 文本层核对各图表落页。
+
+### Evidence
+
+- Project/path: `F:\AcademicHub\000资料相关\数模\26国赛\MathModel`
+- Date: 2026-09-13
+- Source: 12 张指定日期结果表漂入附录 C 代码中间；改为 `\clearpage` 分节 + `[H]` 后归位。

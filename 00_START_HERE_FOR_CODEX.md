@@ -1,5 +1,13 @@
 # Start Here For Codex
 
+## 嵌入式故障：新会话或压缩后先读
+
+遇到开发板、单片机、机器人、驱动或外设异常，先读 [嵌入式整机排障与断点接手](04_Runbooks/embedded-fault-isolation.md) 和本项目的 `06_todo_next.md`。主动盘点整机数据、供电、资源与软件占用，再按可区分的假设实验。没有新变量或新观测，不重跑；现场一变就记下断点。
+
+## Windows 主 Codex A 跨项目派单
+
+主人明确交办当前项目实施并说“你来决定”“交给 B”“你负责安排”时，A 负责决策、拆单、等待、独立验收、补正和最终交付，真实 codexB 负责当前项目内的实施测试。先读 [codexb-dispatch](.agents/skills/codexb-dispatch/SKILL.md) 与 [调用手册](04_Runbooks/codexb-dispatch.md)。仅限 A 按主人指示发出的当次工单，B 不能自行跨项目或再派。纯讨论不执行。无需 OpenAgents。
+
 你正在读取 yusu 的共享 Codex 知识库。这里用于避免不同项目反复犯同样的错误。
 
 ## 你的角色

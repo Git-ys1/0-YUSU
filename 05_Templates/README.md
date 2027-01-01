@@ -13,3 +13,14 @@
 如果要在项目仓库内也建立 `docs/ai-memory/`，同样可以复制这些模板。
 
 `project_AGENTS.template.md` 是给项目仓库根目录使用的示例，不要原样覆盖已有项目 `AGENTS.md`，应合并到现有规则中。
+
+## 不在本目录的模板：LaTeX 论文模板
+
+期刊/论文类的**可编译**模板体积大、含二进制与工具链，不放在 vault 里，实体在：
+
+```text
+F:\AcademicHub\texlive\2026\模板\中国电机工程学报\      ← 《中国电机工程学报》(ISSN 0258-8013) 版式，csee.cls
+```
+
+用法与标定值见 `03_CrossProject/tooling.md` 的「中国电机工程学报 LaTeX 模板」小节，以及该目录自带的 `README.md`。
+新增其它期刊模板时，按同样方式放到 `F:\AcademicHub\texlive\2026\模板\<期刊全名>\`，并在 `tooling.md` 与 `06_Maps/tool-map.md` 登记绝对路径。

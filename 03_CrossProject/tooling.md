@@ -1,5 +1,20 @@
 # Tooling Notes
 
+## Codex 旧项目从侧栏消失但聊天仍在
+
+2026-12-26，Windows 桌面端只列出 5 个项目。`CleanScout_rover` 和 `0#YUSU` 的旧聊天仍有工作目录，目录也存在，但项目归属为空。确认缺失的是项目登记和聊天关联。没有证据确定是哪次更新或磁盘迁移导致。
+
+1. **只读核对。** 确认当前账号、实例、数据目录及侧栏筛选。用 `list_projects` 对照 `list_threads` 的历史分页结果，按聊天的 `cwd` 和旧工作区记录核实真实路径。仅处理用户指定范围内、目录有效且尚未归属的聊天。保留归档状态，排除临时会话和失效路径。多根项目及嵌套目录逐项核对。
+2. **恢复项目。** 先备份本次现场的项目、顺序和聊天归属。优先用客户端重新添加已有目录并关联原聊天。本次使用随桌面端安装的 Codex 的 `project/import`，传入名称、根路径、原聊天 ID 和幂等键。先试一个，核对后台与侧栏，避免重复导入。
+3. **后台已有、侧栏仍缺时。** 先保存工作并重开应用复查。若仍缺失，先核对当前版本结构并取得授权，再按需补索引。本次 `state_5.sqlite` 存后台项目，`.codex-global-state.sqlite` 的 `settings` 另存 `local-projects`、新旧项目 ID 映射、两套排序、`thread-project-assignments` 和主机归属。两套 ID 不同。仅在原值与备份一致时用事务补缺，结构不符或发生并发变化就停止。不要覆盖整库或直接套用旧快照。
+4. **验收。** 检查两库 `PRAGMA quick_check`，逐项核对目录、聊天归属及原有项目。重开后用 `list_projects` 和实际侧栏确认。本次补回 22 个项目、30 条聊天归属，最终 27 个项目，用户确认全部显示。
+
+本机证据在 `F:\AcademicHub\.codex\backups\sidebar-20261226-restore`，含恢复清单和修复前后索引。仅供复发时参考。
+
+## A 调度独立 codexB
+
+[操作手册](../04_Runbooks/codexb-dispatch.md) 和 [技能](../.agents/skills/codexb-dispatch/SKILL.md)。独立 CLI 每单一次，按进程完成返回，A 保留判断与验收权。PowerShell 7 清理环境后可能留下空键，需仅移除禁用的空键再严格检查。B 的沙盒用户可能无法执行 Git 所有权检查，A 复核原目录的状态与差异，不配置全局 safe.directory 通配符。证据见本机 F:\AcademicHub\codexB\Projects\Dispatch 的脚本、离线测试与 CB-203。
+
 这里记录跨项目复用的工具和环境经验。
 
 ## Candidate Notes
@@ -185,6 +200,10 @@ Evidence: YUSU personal site on 2026-06-20 serves `F:\AcademicHub\000资料相�
 If a user drops raw visual/source material into a temporary root folder, do not let that folder become part of the long-term repository shape. Move the materials into a project-owned media library, separate `raw/` originals from `derived/` display assets, and update all project-memory evidence paths.
 
 Evidence: On 2026-06-20, the YUSU personal site retired the temporary `记得整理/` folder by moving certificates, public award documents, and the reference video into `07_PersonalSite/media/`; `07_PersonalSite/notes/materials-inventory.md` became the canonical manifest.
+
+### codexB 独立终端（2026-12-23）
+
+入口 `F:\AcademicHub\codexB\codexB.cmd`，只在该窗口使用 codexB 命令。官方独立 CLI 0.154.0，B 自有 .codex、SQLite 子目录、AGENTS.md、Projects、Temp 和 Cache。A 的用户级 CODEX_SQLITE_HOME 固定指向 A，单改 CODEX_HOME 会有共用数据库的风险。B 用子进程环境覆盖两项，清除继承的 API 与桌面会话变量，保留代理。只能由主人自行登录，禁止复制认证文件。B 仅写主人明确分配的项目，其余按需只读。沙盒与项目规则不等于不同 Windows 用户的访问隔离。入口实测见本机 codexB 目录 README.md 及 bin/Start-CodexB.ps1。
 
 ### Codex runtime caches can bypass CODEX_HOME
 
@@ -592,3 +611,54 @@ DISP_E_ARRAYISLOCKED (0x8002000D)
 装配注意：`IAssemblyDoc.AddComponent5(x,y,z)` 在本机实测把坐标当组件包络中心。建立装配时应准备显式组件中心表，保存后再用 `IAssemblyDoc.GetBox` 和 `IComponent2.GetBox` 校验总包络和每件位置。关闭装配后，先前的零件 COM 对象可能变成 `RPC_E_DISCONNECTED`；关闭前缓存标题，之后按标题清理，不要再解引用旧对象。
 
 Evidence: 2026-07-12 CleanScout Rover 机械重构，源模型 `260711_2`，输出 `260712_3_CleanScout_redesign`；最终 SLDASM 复开 errors `0` / warnings `0`，并成功导出 SLDPRT、SLDASM、STEP、STL 和 PNG。
+
+### TeX Live 2026 本机工具链（LaTeX 论文编译）
+
+本机已装 TeX Live 2026：`F:\AcademicHub\texlive\2026`，可执行文件在 `bin\windows`（`xelatex.exe`、`bibtex.exe`）。中文论文用 XeLaTeX + ctex，参考文献 `natbib` + `gbt7714-numeric`。26 国赛论文全程用它编译到 142 页 PDF，详见 `01_Projects/cumcm2026-c/02_runbook.md`。
+
+关键操作约束：
+- 编译前必须关闭 PDF 阅读器（xdvipdfmx 写锁，报 `Unable to open "document.pdf"`）。
+- 一键链路：sync_code（solve→附录去注释副本）→ report（重生成 numbers.tex 宏）→ check_macros → xelatex×3+bibtex。
+- 所有数字宏化在 numbers.tex，正文不手写数字；自动生成物不手改。
+- 附录浮动体用 `\clearpage` 分节或 `[H]` 钉死，避免漂移进代码区。
+
+### 中国电机工程学报 LaTeX 模板（csee.cls，可复用，2026-10-31 入库）
+
+**路径**：`F:\AcademicHub\texlive\2026\模板\中国电机工程学报\`
+（自带 `README.md` 说明全部用法；`csee.cls` 是核心文档类，`skeleton\` 是空白骨架，`tools\build.ps1` 一键编译，`示例输出.pdf` 是编译快照）
+
+这是什么：把《中国电机工程学报》（Proceedings of the CSEE，**ISSN 0258-8013**）官方 Word 投稿模板的版式，
+完整固化成 LaTeX 文档类后得到的**可复用**工程——不是 Word 转 PDF，而是 `.cls` 里写全宏定义、`sections\*.tex` 只放内容，
+一键编译出与 Word 版式一致的 PDF。**要写 CSEE 格式的中文论文，直接复制这个文件夹改名用，不要重新造轮子。**
+
+期刊身份复核证据（2026-10-31 核实，勿再猜）：
+- 页眉首页两行 `中 国 电 机 工 程 学 报` / `Proceedings of the CSEE`；
+- docx `dc:title` = `文章编号：0258-8013 (2009) 07-0001-06　中图分类号：TM 85　文献标志码：A`（ISSN 0258-8013 即该刊）；
+- 末页「总则」块写明刊社排版规定（Word 2007、上3.2/下2.5/左2.0/右2.0 cm、栏间距 0.78 cm、每页 42 行每行 45 字）。
+- 注意：原始文件名叫「电力系统自动化-研究性学习模板.doc」，**「电力系统自动化」是课程名不是期刊名**，别被文件名带偏。
+
+用法（3 步）：
+1. `Copy-Item -Recurse "F:\AcademicHub\texlive\2026\模板\中国电机工程学报" "D:\my-paper"`；
+2. `Copy-Item "D:\my-paper\skeleton\*.tex" "D:\my-paper\sections\" -Force` 清空示例内容；
+3. 改 `sections\*.tex` → `powershell -File tools\build.ps1` → `out\main.pdf`。
+
+已标定的关键值（改之前先看 README §4）：A4；上 2.7/下 2.51/左 2.0/右 2.0 cm；版心 17.0 cm × 694.45 pt（43 行 × 16.15 pt 网格）；
+双栏栏间距 0.78 cm、单栏 8.11 cm；正文五号宋体/Times 行距 16.15 pt；小五块（摘要/参考文献/作者简介）固定 14 pt；
+页眉首页两行横线 2.806 cm、其余页单行横线 2.451 cm；表体六号 7.5 pt/行距 14 pt、三线 0.75/0.5/0.75 pt；中西文间距 0.25 em。
+
+踩过的坑（复现过的，别再踩）：
+- 字号命令必须与 `\par` 同组（`{\csee@small …\par}`），否则段落行距退回 16.15 pt。
+- `\vfil` 只有无限伸、**没有收缩**；盒内容超高要用 `\vss`。
+- fancyhdr 用「页眉盒自然高度」校验 `\headheight`，两行页眉比 26 pt 高约 3.8 pt → `\headheight=30pt` + `\addtolength\topmargin{-4pt}` + 页眉盒 `to\dimexpr\headheight-4pt`。
+- 标题要 `titleformat[block]`（悬挂缩进 0），`[hang]` 会让续行缩进、多折一行。
+- 表格用 `cseetable` 环境 + `\tabcolsep=0` + 显式 p 列宽，`\aboverulesep/\belowrulesep` 置 0；直接堆列宽会超栏。
+- 图用 `\figbox{图}{中文题}{英文题}` 把图与中英题注锁进 minipage，否则题注会被拆到另一栏。
+- 原 `.doc` 奇数页页眉（`word/header2.xml`）只有页码、漏了刊名，属模板缺陷；本类已补齐，要照抄原样就改 `\fancyhead[OC]`。
+- Word 有标点挤压、xeCJK 没有，逐行容量差 ±1~3 字，分页会漂几行（两版都 4 页，附录图 A3 落在第 4 页）。
+
+版式回归验证（怀疑格式跑偏时）：`tools\verify\` 保留了标定工具——
+`render_pdf.ps1`（WinRT 把 PDF 渲染成 200 dpi PNG，A4 宽 1654 px）→ `cmp.py hdr/bands/col`（与 Word 基准图逐行比 y 坐标）→ `measure.py`（墨迹包围盒/页边距/行距）。
+`cmp.py` 输出的 `dy(px)` 正常应在 ±2 px（±0.7 pt）以内。
+
+Evidence: 2026-10-31 北京交通大学《电力系统自动化》课程研究性学习，`F:\AcademicHub\000资料相关\00课程\电力系统与电力市场\研究性报告\paper\` 首次落地；
+4 页 PDF 与 Word 导出 PDF 200 dpi 逐像素比对通过（页眉/篇首/摘要/表格/参考文献/附录全部对齐），`build.ps1` 编译 0 error / 0 overfull / 0 缺字。

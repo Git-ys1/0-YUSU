@@ -1,6 +1,12 @@
 # Tool Map
 
+[Codex 旧项目从侧栏消失但聊天仍在](../03_CrossProject/tooling.md#codex-旧项目从侧栏消失但聊天仍在)
+
+Windows 项目实施委派见 [codexb-dispatch](../04_Runbooks/codexb-dispatch.md)。A 代派、B 在同一工作树执行、A 验收。
+
 工具经验索引。
+
+Windows 双账号入口见 [codexB 独立终端](../03_CrossProject/tooling.md#codexb-独立终端2026-12-23)。
 
 | Tool | Scope | Notes |
 |---|---|---|
@@ -49,3 +55,5 @@
 | RKNN / RK3588 | OrangePi AI inference | for `init_runtime()` crashes, verify `librknnrt.so` binary integrity with size/SHA/readelf/ctypes before blaming models or reinstalling; use C API smoke to separate runtime/driver from Python wrapper issues |
 | PowerPoint COM | targeted PPTX edits | for screenshot-ready target slides, prefer full-slide image replacement; when editing shapes, traverse by `Shape.Id` manually and cast COM numeric properties explicitly |
 | SOLIDWORKS 2024 COM/API | Windows parametric CAD automation | use early-bound `SolidWorks.Interop.sldworks.dll`; prefer native sketch + extrusion and multi-contour profiles over unstable dynamic COM / `CreateBodyFromBox3` array marshaling; validate `AddComponent5` placement with component bounding boxes |
+| TeX Live 2026 (XeLaTeX) | Chinese paper/report compilation | installed at `F:\AcademicHub\texlive\2026`; use `xelatex` + ctex + `gbt7714-numeric`; close PDF reader before compile (xdvipdfmx file lock); full loop in `cumcm2026-c/02_runbook.md` |
+| 中国电机工程学报 LaTeX 模板 | reusable journal format | `F:\AcademicHub\texlive\2026\模板\中国电机工程学报\`; `csee.cls` + `skeleton/` + `tools\build.ps1`; copy the whole folder and replace `sections/*.tex`; details in `03_CrossProject/tooling.md` section "中国电机工程学报 LaTeX 模板" |

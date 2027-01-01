@@ -17,7 +17,7 @@ Initialize the local project materials and confirm the 2026 baseline requirement
 
 ## Current Stage
 
-New/light project snapshot. Local materials are organized enough to begin planning and future monitoring.
+2027 届初试已结束。历年招录资料和备考记录继续保留，后续按校方发布的信息更新成绩、复试与录取阶段。
 
 ## From-Zero Summary
 

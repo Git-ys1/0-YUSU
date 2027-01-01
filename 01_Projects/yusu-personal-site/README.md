@@ -6,7 +6,7 @@
 - Project Slug: `yusu-personal-site`
 - Primary Path: `F:\AcademicHub\0#YUSU\07_PersonalSite`
 - Status: local V0.8 integrated runtime
-- Last Updated: 2026-09-20
+- Last Updated: 2027-01-01
 - Maintainer/Source: YUSU KB administrator
 
 ## Quick Links

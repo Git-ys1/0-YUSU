@@ -92,6 +92,27 @@
 
 处理 `Clippings/Bilibili/` 类笔记时先查该目录是否有本地整理须知；没有更高优先级规则时按上述格式整理。
 
+## [LRN-20261030-001] local-texlive-2026-and-latex-build-loop
+**Logged**: 2026-10-30
+**Priority**: high
+**Status**: pending
+
+### Summary
+
+本机已安装 TeX Live 2026（`F:\AcademicHub\texlive\2026`，XeLaTeX + ctex + gbt7714-numeric），
+具备完整中文论文编译能力。26 国赛验证了“LaTeX 统一格式 + 数值宏化（numbers.tex 自动生成）+ 一键编译闭环”工作流：改稿后直接编译出 PDF，页数合规用 PDF 文本层实测。编译前必须关闭 PDF 阅读器（xdvipdfmx 写锁）。
+
+### Evidence
+
+- Project/path: `F:\AcademicHub\000资料相关\数模\26国赛\MathModel`；知识库条目 `01_Projects/cumcm2026-c/02_runbook.md`
+- Command/log: `MathModel\tools\build_paper.ps1`；`xelatex` 产出 142 页 `document.pdf`
+- Source: 2026-09 国赛全程编译与提交实践
+
+### Suggested Action
+
+以后任何论文/报告类长文档任务，优先考虑 LaTeX + 宏化 + 一键编译方案；
+直接引用 `01_Projects/cumcm2026-c/02_runbook.md` 与 `03_CrossProject/patterns.md` 的 LaTeX 闭环模式。
+
 ## Entry Template
 
 ```md

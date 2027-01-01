@@ -109,6 +109,42 @@
       "note": "公示附件将 28 组列入三等奖，队员为魏浩文、蓝俊豪、李浩天；证书待补。"
     },
     {
+      "id": "cumcm-beijing-first-2026",
+      "title": "微网与外部电网电力调控策略（C 题）",
+      "award": "2026 年全国大学生数学建模竞赛北京赛区甲组一等奖",
+      "date": "2026",
+      "level": "provincial",
+      "project": "高教社杯全国大学生数学建模竞赛",
+      "people": ["李浩天", "袁书琦", "唐梓钧"],
+      "source": "cumcm-2026-beijing-first.jpg",
+      "media": "/media/raw/awards/cumcm-2026-beijing-first.jpg",
+      "tags": ["数学建模", "北京赛区", "证书"]
+    },
+    {
+      "id": "siemens-cup-north-china-2026",
+      "title": "西门子杯中国智能制造挑战赛（自由探索方向）",
+      "award": "2026 年西门子杯中国智能制造挑战赛华北一赛区三等奖",
+      "date": "2026",
+      "level": "provincial",
+      "project": "中国智能制造挑战赛",
+      "people": ["李浩天"],
+      "source": "cimc-2026-north-china-first-region-third.jpg",
+      "media": "/media/raw/awards/cimc-2026-north-china-first-region-third.jpg",
+      "tags": ["华北一赛区", "自由探索方向", "证书"]
+    },
+    {
+      "id": "cmc-beijing-third-2026",
+      "title": "大学生数学竞赛（北京赛区）",
+      "award": "2026 年北京市大学生数学竞赛三等奖",
+      "date": "2026",
+      "level": "provincial",
+      "project": "大学生数学竞赛",
+      "source": "本人确认",
+      "memory": "07_PersonalSite/notes/award-reconciliation-2027-01-01.md",
+      "previewLabel": "系统待录 / 证书待发",
+      "tags": ["数学竞赛", "北京赛区", "待正式凭证"]
+    },
+    {
       "id": "internet-plus-beijing-2025",
       "title": "融合素质教育课程体系建设",
       "award": "中国国际大学生创新大赛（2025）北京赛区三等奖",
@@ -132,7 +168,7 @@
       "memory": "01_Projects/stm32g474-tjc-display/12_final_result_and_code_locations_2026-09-20.md",
       "previewLabel": "官方名单 / 第 142 行",
       "tags": ["电子设计", "北京市赛", "G题", "STM32G474"],
-      "note": "官方获奖名单 Sheet1 第 142 行确认 B26244、北京交通大学、G题、二等奖；证书待补。"
+      "note": "官方获奖名单 Sheet1 第 142 行确认 B26244、北京交通大学、G题、二等奖。学校系统已认定二等奖并列出证书下载，本库待归档证书。"
     },
     {
       "id": "beijing-energy-saving-c832-2026",
@@ -144,7 +180,7 @@
       "people": ["李浩天", "胡振恒", "钟立文", "刘敬丹", "魏浩文"],
       "source": "P020260526399177509374.docx",
       "media": "/media/raw/documents/P020260526399177509374.docx",
-      "tags": ["低碳", "市赛名单", "机器人"]
+      "tags": ["低碳", "市赛名单", "校内不予认定"]
     },
     {
       "id": "cleanscout-eeeic-provincial-2026",
@@ -157,7 +193,7 @@
       "source": "eeeic-2026-provincial-awards.pdf；编号 010100042D27",
       "media": "/media/raw/documents/eeeic-2026-provincial-awards.pdf",
       "tags": ["高校电气电子工程创新大赛", "省赛名单", "机器人"],
-      "note": "Certificate and full team details pending. Official PDF page 11 verifies work number 010100042D27 in the provincial third-prize D-track list; project title is from the user-provided platform screenshot."
+      "note": "官方名单第 11 页确认编号 010100042D27。学校系统已认定三等奖并列出证书下载，本库待归档证书。"
     },
     {
       "id": "beijing-energy-saving-a450-2026",
@@ -169,7 +205,7 @@
       "people": ["李浩天", "钟立文", "魏浩文", "胡振恒"],
       "source": "P020260526399177509374.docx",
       "media": "/media/raw/documents/P020260526399177509374.docx",
-      "tags": ["CarbonRAG", "大模型", "碳管理", "市赛名单"]
+      "tags": ["CarbonRAG", "碳管理", "市赛名单", "校内认定三等奖"]
     }
   ],
   "projects": [
@@ -195,8 +231,8 @@
       "id": "kaoyan-bjtu-ee",
       "name": "27 考研 - 北交电气学硕",
       "type": "长期资料与数据看板",
-      "status": "active",
-      "summary": "北京交通大学 080800 电气工程学硕官方招生信息、历年复试录取数据和本地看板工作区。",
+      "status": "初试已结束",
+      "summary": "北京交通大学 080800 电气工程学硕初试已结束。保留官方招生资料、历年复试录取数据和本地看板。",
       "memory": "01_Projects/kaoyan-bjtu-ee/README.md",
       "links": [
         {

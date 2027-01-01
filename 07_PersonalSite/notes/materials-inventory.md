@@ -15,6 +15,8 @@ The previous temporary inbox `记得整理/` was retired on 2026-06-20 after its
 
 | File | Structured Meaning | Source Type | Routing |
 |---|---|---|---|
+| `raw/awards/cumcm-2026-beijing-first.jpg` | 2026 全国大学生数学建模竞赛北京赛区甲组一等奖 | Certificate image | 省级奖项墙；数模 C 题项目 |
+| `raw/awards/cimc-2026-north-china-first-region-third.jpg` | 2026 西门子杯中国智能制造挑战赛华北一赛区自由探索方向三等奖 | Certificate image | 省级奖项墙 |
 | `raw/awards/26北交电气杯校赛-二等奖.jpg` | `实验室清扫巡检车`, 2026 北京交通大学“电气杯”科技创新大赛二等奖 | Certificate image | Personal site proof wall; CleanScout-related evidence |
 | `raw/awards/26北交节能减排校赛-二等奖.jpg` | `实验室清扫巡检车`, 2026 北京交通大学大学生节能减排社会实践与科技竞赛二等奖 | Certificate image | Personal site proof wall; CleanScout-related evidence |
 | `raw/awards/26北交挑战杯校赛-铜奖.jpg` | `实验室清扫巡检车`, 2026 北京交通大学“挑战杯”大学生创业计划竞赛铜奖 | Certificate image | Personal site proof wall; CleanScout-related evidence |
@@ -57,9 +59,11 @@ User routing note on 2026-06-18: `双碳智答` belongs to CarbonRAG. The curren
 
 | Level | Meaning | Current Count |
 |---|---|---|
-| `provincial` | 省级、北京市级或官方省（区域）赛证据 | 4 |
+| `provincial` | 省级、北京市级或官方省（区域）赛成果 | 8（含 1 项系统待录） |
 | `campus` | 校级竞赛证据 | 7 |
 | `national` | 国赛证据，当前没有条目时不显示 | 0 |
+
+[2027-01-01 奖项及校内认定对照](award-reconciliation-2027-01-01.md)记录本次新增、证据状态和校内认定差异。
 
 ## Generated Display Derivatives
 

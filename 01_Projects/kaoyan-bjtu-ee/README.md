@@ -7,7 +7,8 @@
 - Primary Path: `F:\AcademicHub\000资料相关\000考研`
 - OS/Environment: Windows, Codex Desktop, PowerShell
 - Main Materials: Local dashboard, Markdown notes, official BJTU admissions pages, XLSX/PDF admissions attachments
-- Last Updated: 2026-06-17
+- 当前阶段：初试已结束（用户于 2027-01-01 确认）。成绩、复试资格和录取结果待正式信息。
+- Last Updated: 2027-01-01
 - Maintainer/Source: yusu + Codex
 
 ## Quick Links

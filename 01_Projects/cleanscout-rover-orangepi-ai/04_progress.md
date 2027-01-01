@@ -78,3 +78,10 @@
 | 2026-07-06 | C-5.0.9 standard startup pose and response-score tuning validated on board | `docs/VERIFY/C-5.0.9_arm_tracking_start_pose_response_tuning.md`; board logs `~/rk3588_ai/debug_logs/arm_tracking_eval/20260706-173340/` and `20260706-173547/` |
 | 2026-07-09 | C-5.1.1 RGB-D grasp prework split from visual tracking and board-smoked | `OrangePi/rk3588_ai/arm_grasp_pipeline/`; `docs/VERIFY/C-5.1.1_rgbd_grasp_ros_ready.md`; D430 smoke and ROS-boundary smoke passed on board |
 | 2026-07-10 | Rebuilt D435 aligned RGB-D pipeline validated with no artificial range limits | 60/60 aligned RGB-D ROI frames; isolated RSUSB 2.56.5 runtime; `docs/VERIFY/C-5.1.1_rgbd_grasp_ros_ready.md` |
+
+## 2026-09-20 OrangePi 接手状态
+
+- 仓库已新增 `docs/OrangePi_RK3588_机械臂视觉抓取交接书.md`，作为下一台电脑上的 Codex 接手入口；`OrangePi/rk3588_ai/README.md` 已链接到该交接书。
+- 当前仓库 C-5.2.6 归档提交为 `6d778c96`。本机仅完成静态检查：`arm_grasp_pipeline` 通过 `compileall`，硬件无关单元测试 87 项通过；本次未连接或驱动机械臂。
+- 用户反馈板端脚本近期报错、机械臂曾能动作但 YOLO 未启动，疑似串口问题；尚未取得板端原始日志，因此不能把该反馈当作已定位故障。
+- 接手顺序固定为：板端版本/环境核对 → 无界面 YOLO 相机烟测 → 串口占用与只读 PRAD → 2D 视觉追踪 dry-run → D435 `observe` → 真实运动分阶段验证。禁止直接运行 oneclick/full 作为首个诊断动作。

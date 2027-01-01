@@ -128,3 +128,9 @@ The 2026-07-14 bottle experiment was stopped without verified grasp success. Do 
 - The session ended by sending individual `PDST` commands to Servo000--005.
 
 The repository checkpoint is `226f10b0` and the canonical failure report is `docs/VERIFY/C-5.2.2_arm_grasp_experiment_halted.md`. Before resuming, redesign around a front-of-bottle pre-grasp pose and use an external side view or explicit bottle-bottom-off-table evidence for success verification.
+
+## Issue: 2026-09-20 OrangePi 板端运行状态未核实
+
+用户报告板端脚本普遍报错，机械臂曾经动作但 YOLO 没有启动，怀疑串口异常。当前没有板端日志和现场复现，状态为“待现场核验”，不是已确认根因。
+
+新接手者必须先记录 `git rev-parse HEAD`、Python/虚拟环境、模型路径、`/dev/video*`、`/dev/ttyUSB*`、`fuser`/`pgrep`，再分别执行无界面 YOLO 烟测和串口只读 `PRAD`。优先排查模型/环境导入失败、相机节点占用、串口被多个进程抢占、波特率或总线接线错误；不得以“舵机能动”替代 YOLO 启动验收。

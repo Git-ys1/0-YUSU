@@ -1,5 +1,9 @@
 # Progress
 
+## 2027-01-01 当前状态
+
+用户确认初试已结束。现有 2024–2026 招录分析继续作为历史基线，成绩与复试安排待正式信息。
+
 ## Current State
 
 Project initialized as a long-term exam-prep workspace. 2026 BJTU official admissions baseline has been extracted and summarized for 080800 电气工程学硕. The workspace now has a root-level local dashboard as the primary entry point for 2024-2026 longitudinal admissions data.

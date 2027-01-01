@@ -2,6 +2,8 @@
 
 ## 必读入口
 
+- [[01_Projects/yusu-codex-knowledge-vault/13_ingestion_acceptance_2027-01-01|2027-01-01 本地增量入库验收]]
+
 - [[01_Projects/yusu-codex-knowledge-vault/11_workspace_orientation_2026-09-05|2026-09-05 本机工作区接手快照]]
 - [[01_Projects/yusu-codex-knowledge-vault/12_ingestion_acceptance_2026-09-20|2026-09-20 多项目入库验收]]
 - [[00_START_HERE_FOR_CODEX]]
@@ -20,6 +22,10 @@
 ## 项目记忆
 
 - [[01_Projects/README]]
+- [[01_Projects/bjtu-ee-thesis/README|北交电气本科毕设 · 2027 届长期重大项目]]
+- [[01_Projects/cumcm2026-c/README|2026 数模 C 题 · 北京赛区甲组一等奖]]
+- [[01_Projects/gtbh-game1/README|GTBH Game1 独立版]]
+- [[01_Projects/openagents/README|OpenAgents 本机协作]]
 - [[01_Projects/auto-play/README]]
 - [[01_Projects/simple-oscilloscope/README]]
 - [[01_Projects/cleanscout-rover/README]]
@@ -41,6 +47,7 @@
 - [[07_PersonalSite/README]]
 - [[07_PersonalSite/notes/design-brief]]
 - [[07_PersonalSite/notes/materials-inventory]]
+- [[07_PersonalSite/notes/award-reconciliation-2027-01-01|奖项及校内认定对照]]
 
 ## 跨项目经验
 
@@ -69,6 +76,8 @@
 - [[05_Templates/project-memory/08_onboarding_from_zero]]
 - [[05_Templates/project-memory/09_session_evidence]]
 - [[05_Templates/project-memory/10_project_summary]]
+- LaTeX 论文模板（中国电机工程学报）：说明见 [[03_CrossProject/tooling]]「中国电机工程学报 LaTeX 模板」，
+  实体在 `F:\AcademicHub\texlive\2026\模板\中国电机工程学报\`（复制整个文件夹即可开写新论文）
 
 ## 外部依赖
 
