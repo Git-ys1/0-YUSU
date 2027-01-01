@@ -160,15 +160,14 @@
       "id": "beijing-electronic-design-g-2026",
       "title": "周期信号测量与分析装置（G题）",
       "award": "2026 年北京市大学生电子设计竞赛二等奖",
-      "date": "2026-09",
+      "date": "2026-08",
       "level": "provincial",
       "project": "STM32G474 周期信号分析装置",
       "people": ["魏浩文", "蓝俊豪", "李浩天"],
-      "source": "官方获奖名单.xlsx；参赛编号 B26244",
-      "memory": "01_Projects/stm32g474-tjc-display/12_final_result_and_code_locations_2026-09-20.md",
-      "previewLabel": "官方名单 / 第 142 行",
-      "tags": ["电子设计", "北京市赛", "G题", "STM32G474"],
-      "note": "官方获奖名单 Sheet1 第 142 行确认 B26244、北京交通大学、G题、二等奖。学校系统已认定二等奖并列出证书下载，本库待归档证书。"
+      "source": "beijing-electronic-design-g-2026-second.jpg",
+      "media": "/media/raw/awards/beijing-electronic-design-g-2026-second.jpg",
+      "tags": ["电子设计", "北京市赛", "G题", "STM32G474", "证书"],
+      "note": "奖证落款为 2026 年 8 月。G 题与编号 B26244 由官方获奖名单第 142 行确认。"
     },
     {
       "id": "beijing-energy-saving-c832-2026",
@@ -178,22 +177,24 @@
       "level": "provincial",
       "project": "CleanScout Rover",
       "people": ["李浩天", "胡振恒", "钟立文", "刘敬丹", "魏浩文"],
-      "source": "P020260526399177509374.docx",
-      "media": "/media/raw/documents/P020260526399177509374.docx",
-      "tags": ["低碳", "市赛名单", "校内不予认定"]
+      "source": "beijing-energy-saving-c832-2026-third.png",
+      "media": "/media/raw/awards/beijing-energy-saving-c832-2026-third.png",
+      "previewRotation": "clockwise",
+      "tags": ["低碳", "证书", "校内不予认定"]
     },
     {
       "id": "cleanscout-eeeic-provincial-2026",
       "title": "实验室具身智能巡检与近场作业平台",
       "award": "第五届高校电气电子工程创新大赛省（区域）赛三等奖",
-      "date": "2026-06-23",
+      "date": "2026-07",
       "level": "provincial",
       "project": "CleanScout Rover",
-      "people": ["李浩天"],
-      "source": "eeeic-2026-provincial-awards.pdf；编号 010100042D27",
-      "media": "/media/raw/documents/eeeic-2026-provincial-awards.pdf",
-      "tags": ["高校电气电子工程创新大赛", "省赛名单", "机器人"],
-      "note": "官方名单第 11 页确认编号 010100042D27。学校系统已认定三等奖并列出证书下载，本库待归档证书。"
+      "people": ["李浩天", "胡振恒", "钟立文", "刘敬丹"],
+      "source": "eeeic-2026-beijing-third.pdf",
+      "media": "/media/raw/documents/eeeic-2026-beijing-third.pdf",
+      "previewMedia": "/assets/achievements/eeeic-2026-beijing-third.jpg",
+      "tags": ["高校电气电子工程创新大赛", "省赛证书", "机器人"],
+      "note": "证书编号 20263D520S。官方名单第 11 页确认作品编号 010100042D27。"
     },
     {
       "id": "beijing-energy-saving-a450-2026",
@@ -202,10 +203,11 @@
       "date": "2026",
       "level": "provincial",
       "project": "CarbonRAG",
-      "people": ["李浩天", "钟立文", "魏浩文", "胡振恒"],
-      "source": "P020260526399177509374.docx",
-      "media": "/media/raw/documents/P020260526399177509374.docx",
-      "tags": ["CarbonRAG", "碳管理", "市赛名单", "校内认定三等奖"]
+      "people": ["田斌贤", "李浩天", "钟立文", "魏浩文", "胡振恒"],
+      "source": "beijing-energy-saving-a450-2026-second.png",
+      "media": "/media/raw/awards/beijing-energy-saving-a450-2026-second.png",
+      "previewRotation": "counterclockwise",
+      "tags": ["CarbonRAG", "碳管理", "证书", "校内认定三等奖"]
     }
   ],
   "projects": [

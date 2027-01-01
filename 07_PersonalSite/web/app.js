@@ -74,8 +74,10 @@ function renderAchievements(items) {
 function renderAchievementCard(item, index) {
   const preview = item.previewMedia || item.media;
   const imageFit = item.imageFit === "cover" ? "cover" : "contain";
-  const media = isImage(item.source)
-    ? `<img class="achievement-image ${imageFit}" src="${preview}" alt="${escapeHtml(item.award)}">`
+  const rotation = item.previewRotation === "clockwise" ? "rotate-cw" :
+    item.previewRotation === "counterclockwise" ? "rotate-ccw" : "";
+  const media = isImage(preview)
+    ? `<img class="achievement-image ${imageFit} ${rotation}" src="${escapeHtml(preview)}" alt="${escapeHtml(item.award)}">`
     : `<div class="doc-source">
         <span>${escapeHtml(sourceType(item.source))}</span>
         <strong>${escapeHtml(item.previewLabel || "名单 / 公示")}</strong>

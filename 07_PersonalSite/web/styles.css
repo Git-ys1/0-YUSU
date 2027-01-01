@@ -668,6 +668,25 @@ h2 {
   object-fit: cover;
 }
 
+.achievement-media img.rotate-cw,
+.achievement-media img.rotate-ccw {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 141px;
+  height: 200px;
+  max-height: none;
+  padding: 0;
+  background: transparent;
+}
+
+.achievement-media img.rotate-cw {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.achievement-media img.rotate-ccw {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
 .achievement-media .doc-source {
   display: grid;
   height: 100%;

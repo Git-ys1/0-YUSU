@@ -48,6 +48,7 @@
 - [[07_PersonalSite/notes/design-brief]]
 - [[07_PersonalSite/notes/materials-inventory]]
 - [[07_PersonalSite/notes/award-reconciliation-2027-01-01|奖项及校内认定对照]]
+- [[07_PersonalSite/notes/resume-project-evidence|简历项目与证据索引]]
 
 ## 跨项目经验
 
